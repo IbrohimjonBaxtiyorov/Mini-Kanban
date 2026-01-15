@@ -19,12 +19,12 @@ export default function ColumnCard({ status, onEdit, searchQuery }) {
     toast.success("Task deleted successfully! ✅");
   }
   const getColumnColor = () => {
-    if (status === "To Do") return "border-blue-500 bg-blue-50";
-    if (status === "In Progress") return "border-yellow-500 bg-yellow-50";
-    if (status === "Done") return "border-green-500 bg-green-50";
+    if (status === "To Do") return "border-blue-500 bg-blue-200";
+    if (status === "In Progress") return "border-yellow-500 bg-yellow-100";
+    if (status === "Done") return "border-green-500 bg-green-200";
   };
   return (
-    <div className={` p-4 rounded shadow-md ${getColumnColor()} min-h-50`}>
+    <div className={` p-4 rounded border shadow-md ${getColumnColor()} min-h-50`}>
       <h3 className="text-center text-lg font-bold mb-4">{status}</h3>
       {!filteredTasks || filteredTasks.length === 0 ? (
         <p className="text-black text-center">No tasks available</p>

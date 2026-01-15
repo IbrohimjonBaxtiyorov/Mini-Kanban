@@ -29,7 +29,7 @@ export const todoSlice = createSlice({
       state.tasks = state.tasks.filter((task) => task.id !== action.payload);
       saveTasks(state.tasks);
     },
-    updateTask: (state, action) => {
+    updateTask: (state, action) => {      
       const { id, newTask, status } = action.payload;
       state.tasks = state.tasks.map((task) =>
         task.id === id ? { ...task, newTask, status } : task

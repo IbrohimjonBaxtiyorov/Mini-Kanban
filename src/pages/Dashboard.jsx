@@ -1,6 +1,7 @@
 import { toast } from "sonner";
 import plusIcon from "../assets/plus.svg";
 import Search from "../assets/search.svg";
+import cancel from "../assets/xIcon.svg";
 import ColumnCard from "../components/ColumnCard";
 import { validation } from "../helper/utils";
 import { useDispatch } from "react-redux";
@@ -28,6 +29,12 @@ export default function Dashboard() {
       e.target[result.target].focus();
     } else {
       if (editingTask) {
+        const isTextChanged = editingTask.newTask !== sendData.newTask;
+        const isStatusChanged = editingTask.status !== sendData.status;
+        if (!isTextChanged && !isStatusChanged) {
+          toast.info("There is no change.");
+          return;
+        }
         dispatch(
           updateTask({
             id: editingTask.id,
@@ -46,7 +53,7 @@ export default function Dashboard() {
     }
   }
   return (
-    <div className="container mx-auto p-5 ">
+    <div className="container mx-auto p-5  ">
       <h2 className="text-2xl font-bold">Mini Kanban Board</h2>
       <form onSubmit={handleSubmit}>
         <div className="flex items-center gap-4 mt-5">
@@ -58,16 +65,25 @@ export default function Dashboard() {
             key={editingTask?.id || "new"}
             defaultValue={editingTask ? editingTask.newTask : ""}
           />
+          {editingTask && (
+            <button
+              type="button"
+              className="min-w-40 flex items-center gap-2 bg-gray-500 text-white p-2 rounded-xl"
+              onClick={() => setEditingTask(null)}
+            >
+              <img className="w-4" src={cancel} alt="" />
+              Cancel Edit
+            </button>
+          )}
 
           <button
             type="submit"
-            className="min-w-40 flex items-center gap-2 bg-blue-500 text-white px-4 py-2 rounded"
+            className="min-w-40 flex items-center gap-2 bg-blue-500 text-white p-2 rounded-xl"
           >
             <img className="w-6" src={plusIcon} />
-            Add Task
+            {editingTask ? "Updeate" : "Add Task"}
           </button>
         </div>
-
         <div className="flex gap-6 mt-4">
           {["To Do", "In Progress", "Done"].map((status) => (
             <label
