@@ -29,15 +29,24 @@ export const todoSlice = createSlice({
       state.tasks = state.tasks.filter((task) => task.id !== action.payload);
       saveTasks(state.tasks);
     },
-    updateTask: (state, action) => {      
+    updateTask: (state, action) => {
       const { id, newTask, status } = action.payload;
       state.tasks = state.tasks.map((task) =>
         task.id === id ? { ...task, newTask, status } : task
       );
-      localStorage.setItem("tasks", JSON.stringify(state.tasks));
+      saveTasks(state.tasks);
+    },
+    updeateTaskStatus: (state, action) => {
+      const { id, status } = action.payload;
+      const task = state.tasks.find((t) => t.id === id);
+      if (task) {
+        task.status = status;
+        saveTasks(state.tasks);
+      }
     },
   },
 });
 
-export const { addTask, deleteTask, updateTask } = todoSlice.actions;
+export const { addTask, deleteTask, updateTask, updeateTaskStatus } =
+  todoSlice.actions;
 export default todoSlice.reducer;
